@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!--
+   ______                            __
+  / ____/___  ____ ___  ____  __  __/ /____  _____
+ / /   / __ \/ __ `__ \/ __ \/ / / / __/ _ \/ ___/
+/ /___/ /_/ / / / / / / /_/ / /_/ / /_/  __/ /
+\____/\____/_/ /_/ /_/ .___/\__,_/\__/\___/_/
+                    /_/
+        Created with Perplexity Computer
+        https://www.perplexity.ai/computer
+-->
+<meta name="generator" content="Perplexity Computer">
+<meta name="author" content="Perplexity Computer">
+<meta property="og:see_also" content="https://www.perplexity.ai/computer">
+<link rel="author" href="https://www.perplexity.ai/computer">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ollama GPU Hosts — Global Distribution</title>
+<script src="https://cesium.com/downloads/cesiumjs/releases/1.126/Build/Cesium/Cesium.js"></script>
+<link href="https://cesium.com/downloads/cesiumjs/releases/1.126/Build/Cesium/Widgets/widgets.css" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div id="cesiumContainer"></div>
+
+  <!-- Atmosphere glow overlay -->
+  <div id="atmosphere-glow"></div>
+
+  <!-- Header -->
+  <div id="header">
+    <h1>OLLAMA GPU HOSTS</h1>
+    <p class="subtitle">Global distribution of publicly exposed Ollama instances with GPU</p>
+    <div id="search-box">
+      <input type="text" id="search-input" placeholder="Search IP, city, org, country, model" spellcheck="false" autocomplete="off">
+    </div>
+  </div>
+
+  <!-- Stats -->
+  <div id="stats">
+    <div class="stat-row">Total hosts: <span id="stat-total" class="stat-value">0</span></div>
+    <div class="stat-row">Countries: <span id="stat-countries" class="stat-value">0</span></div>
+    <div class="stat-row">With VRAM data: <span id="stat-vram" class="stat-value">0</span></div>
+    <div class="stat-row">Visible: <span id="stat-visible" class="stat-value">0</span></div>
+  </div>
+
+  <!-- Legend -->
+  <div id="legend">
+    <div class="legend-item"><span class="legend-dot" style="background:#00ff88"></span>VRAM &lt; 8 GB</div>
+    <div class="legend-item"><span class="legend-dot" style="background:#ffaa00"></span>VRAM 8-16 GB</div>
+    <div class="legend-item"><span class="legend-dot" style="background:#ff6600"></span>VRAM 16-24 GB</div>
+    <div class="legend-item"><span class="legend-dot" style="background:#ff0044"></span>VRAM &gt; 24 GB</div>
+    <div class="legend-item"><span class="legend-dot" style="background:#4488ff"></span>VRAM unknown</div>
+  </div>
+
+  <!-- Rotation toggle -->
+  <div id="rotation-toggle">
+    <button id="rotation-btn">&#9673; Rotation OFF</button>
+  </div>
+
+  <!-- Controls hint -->
+  <div id="controls-hint">
+    Drag to rotate · Scroll to zoom · Hover for details · Space to toggle rotation
+  </div>
+
+  <!-- Info popup -->
+  <div id="info-popup" class="hidden">
+    <div id="info-content"></div>
+  </div>
+
+  <!-- Footer -->
+  <footer id="footer">
+    <a href="https://www.perplexity.ai/computer" target="_blank" rel="noopener noreferrer">Created with Perplexity Computer</a>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>
