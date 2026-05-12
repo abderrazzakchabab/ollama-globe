@@ -68,6 +68,7 @@ html, body {
 
 #search-box {
   pointer-events: auto;
+  position: relative;
 }
 
 #search-input {
@@ -89,6 +90,102 @@ html, body {
 #search-input:focus {
   border-color: #00ff88;
   box-shadow: 0 0 12px rgba(0, 255, 136, 0.2);
+}
+
+/* ---- Autocomplete Dropdown ---- */
+#autocomplete-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 380px;
+  max-height: 340px;
+  overflow-y: auto;
+  background: rgba(0, 8, 4, 0.95);
+  border: 1px solid rgba(0, 255, 136, 0.35);
+  border-top: none;
+  border-radius: 0 0 3px 3px;
+  z-index: 300;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
+}
+
+#autocomplete-dropdown.hidden {
+  display: none;
+}
+
+.ac-group-label {
+  padding: 6px 12px 3px;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: rgba(0, 255, 136, 0.35);
+  border-top: 1px solid rgba(0, 255, 136, 0.1);
+}
+
+.ac-group-label:first-child {
+  border-top: none;
+}
+
+.ac-item {
+  padding: 6px 12px;
+  font-size: 11px;
+  color: rgba(0, 255, 136, 0.75);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ac-item:hover,
+.ac-item.ac-active {
+  background: rgba(0, 255, 136, 0.1);
+  color: #00ff88;
+}
+
+.ac-item .ac-tag {
+  flex-shrink: 0;
+  font-size: 8px;
+  padding: 1px 5px;
+  border-radius: 2px;
+  background: rgba(0, 255, 136, 0.12);
+  color: rgba(0, 255, 136, 0.5);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.ac-item .ac-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ac-item .ac-count {
+  margin-left: auto;
+  flex-shrink: 0;
+  font-size: 9px;
+  color: rgba(0, 255, 136, 0.35);
+}
+
+.ac-highlight {
+  color: #00ff88;
+  font-weight: 700;
+  text-shadow: 0 0 6px rgba(0, 255, 136, 0.3);
+}
+
+#autocomplete-dropdown::-webkit-scrollbar {
+  width: 4px;
+}
+
+#autocomplete-dropdown::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+#autocomplete-dropdown::-webkit-scrollbar-thumb {
+  background: rgba(0, 255, 136, 0.25);
+  border-radius: 2px;
 }
 
 /* ---- Stats ---- */
@@ -193,7 +290,7 @@ html, body {
   font-size: 11px;
   line-height: 1.6;
   color: rgba(0, 255, 136, 0.8);
-  pointer-events: none;
+  pointer-events: auto;
   backdrop-filter: blur(8px);
   box-shadow: 0 0 30px rgba(0, 255, 136, 0.1);
 }
@@ -212,6 +309,39 @@ html, body {
 #info-popup .info-val {
   color: #00ff88;
   font-weight: 700;
+}
+
+.info-ip-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: nowrap;
+}
+
+.ip-addr {
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-decoration-color: rgba(0, 255, 136, 0.4);
+  transition: text-shadow 0.15s;
+}
+
+.ip-addr:hover {
+  text-shadow: 0 0 10px rgba(0, 255, 136, 0.6);
+  text-decoration-color: #00ff88;
+}
+
+.copy-hint {
+  font-size: 9px;
+  color: rgba(0, 255, 136, 0.35);
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+  transition: color 0.15s;
+  flex-shrink: 0;
+}
+
+.copy-hint.copied {
+  color: #00ff88;
+  text-shadow: 0 0 8px rgba(0, 255, 136, 0.5);
 }
 
 #info-popup .info-models {
